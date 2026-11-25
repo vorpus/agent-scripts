@@ -18,14 +18,34 @@ terminal and the orchestrator stops being an orchestrator. Look at sessions with
 
 After a reboot, start a session in `~/projects` and invoke this skill. Two steps:
 
-1. Name this session, so workers and `/resume` can address it. A running session
-   can only be renamed from inside, and a model can type into its own pane:
+1. Get a session named `orchestrator`, so workers and `/resume` can address it.
+   First check whether this session is inside tmux: `echo "$TMUX_PANE"`.
 
-   ```bash
-   tmux send-keys -t "$(tmux display-message -p '#{session_name}'):0.0" "/rename orchestrator"
-   # then, as a separate call:
-   tmux send-keys -t "$(tmux display-message -p '#{session_name}'):0.0" Enter
-   ```
+   - **Empty (not in tmux) — the usual case.** Do **not** try to rename via
+     `tmux send-keys`: with no pane of its own, `tmux display-message` falls
+     through to whatever session the tmux server has, and the keystrokes land
+     in a *worker* (this has renamed a live worker to `orchestrator`). Spawn
+     a detached orchestrator instead, then hand it the skill:
+
+     ```bash
+     skills/orchestrator/scripts/spawn.sh orchestrator ~/projects
+     tmux send-keys -t orchestrator:0.0 "/orchestrator you were spawned with --name orchestrator; skip the rename step and take inventory"
+     # then, as a separate call:
+     tmux send-keys -t orchestrator:0.0 Enter
+     ```
+
+     Give the user its remote link; this session is done and can be closed.
+
+   - **Set (in tmux).** If `fleet.sh` already shows this session named
+     `orchestrator` (e.g. it was spawned that way), skip this. Otherwise rename
+     by typing into *this exact pane* — target `$TMUX_PANE`, never a name
+     resolved by `display-message`:
+
+     ```bash
+     tmux send-keys -t "$TMUX_PANE" "/rename orchestrator"
+     # then, as a separate call:
+     tmux send-keys -t "$TMUX_PANE" Enter
+     ```
 
 2. Take inventory with `fleet.sh` and report what survived the reboot (usually
    nothing — tmux sessions do not persist across restarts).
