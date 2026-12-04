@@ -47,13 +47,27 @@ After a reboot, start a session in `~/projects` and invoke this skill. Two steps
      tmux send-keys -t "$TMUX_PANE" Enter
      ```
 
+     Then turn on Remote Control the same way, so the orchestrator itself can
+     be driven from the phone. Skip it if `fleet.sh` already shows a `remote`
+     link for `orchestrator`:
+
+     ```bash
+     tmux send-keys -t "$TMUX_PANE" "/remote-control orchestrator"
+     # then, as a separate call:
+     tmux send-keys -t "$TMUX_PANE" Enter
+     ```
+
+     Both commands are queued as input and run when the current turn ends.
+     Check with `fleet.sh` on the next turn, and give the user the link.
+
 2. Take inventory with `fleet.sh` and report what survived the reboot (usually
-   nothing — tmux sessions do not persist across restarts).
+   nothing — tmux sessions do not persist across restarts). Give the user the
+   orchestrator's own Remote Control link along with the workers'.
 
 ## Usage
 
 ```bash
-skills/orchestrator/scripts/spawn.sh  <name> <repo> [model] [effort]
+skills/orchestrator/scripts/spawn.sh  <name> <repo> [model] [effort] [resume-id]
 skills/orchestrator/scripts/fleet.sh  [name ...]
 skills/orchestrator/scripts/retire.sh <name> [name ...]
 ```
@@ -61,6 +75,11 @@ skills/orchestrator/scripts/retire.sh <name> [name ...]
 - **spawn** — launch a worker. `model` defaults to `fable`, `effort` to `high`.
   The tmux session name, the addressable session name, and the Remote Control
   name are all `<name>`. Prints the `claude.ai/code/...` link to hand the user.
+- **resume** — bring back a dead worker with its conversation: pass its
+  session id as the 5th argument to `spawn.sh`. The id is the `.jsonl` filename
+  under `~/.claude/projects/<cwd with / turned into ->/`; the old name is in
+  that file's `custom-title` records. A resumed worker keeps its old Remote
+  Control link.
 - **fleet** — one block per session: liveness, registry name, model/effort, cwd,
   Remote Control link, and any **unsent draft**. Run this before answering "what
   is running?" — never answer from memory, sessions die on their own.

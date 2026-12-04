@@ -1,16 +1,21 @@
 #!/usr/bin/env bash
 # Launch a detached, named, Remote-Control Claude session for a repo.
-# Usage: spawn.sh <name> <repo> [model] [effort]
+# Usage: spawn.sh <name> <repo> [model] [effort] [resume-session-id]
 #   name   — tmux session name AND the session's addressable name (they match)
 #   repo   — path under ~/projects, or an absolute path
 #   model  — fable | opus | sonnet | a full id (default: fable)
 #   effort — low | medium | high | xhigh | max (default: high)
+#   resume — optional session id (uuid) to resume instead of starting fresh;
+#            find it as the .jsonl filename under ~/.claude/projects/<cwd-slug>/
 set -euo pipefail
 
-name="${1:?usage: spawn.sh <name> <repo> [model] [effort]}"
-repo="${2:?usage: spawn.sh <name> <repo> [model] [effort]}"
+name="${1:?usage: spawn.sh <name> <repo> [model] [effort] [resume-id]}"
+repo="${2:?usage: spawn.sh <name> <repo> [model] [effort] [resume-id]}"
 model="${3:-fable}"
 effort="${4:-high}"
+resume="${5:-}"
+resume_flag=""
+[ -n "$resume" ] && resume_flag="--resume $resume"
 
 case "$repo" in
   /*) ;;
@@ -28,7 +33,7 @@ fi
 # name is DERIVED from the repo (e.g. all-roads-lead-home-2d) and no amount of
 # --remote-control naming changes that.
 tmux new-session -d -s "$name" -c "$repo" \
-  "claude --model $model --effort $effort --name $name --remote-control $name"
+  "claude $resume_flag --model $model --effort $effort --name $name --remote-control $name"
 
 # Wait for it to register. A session stuck on the directory trust prompt never
 # will, so bail out loudly rather than hanging.
