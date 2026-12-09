@@ -22,7 +22,7 @@ Each of these has produced a wrong headline number before:
 | Sparse files (`Docker.raw`) | `ls -l` shows logical size (245 GB); real is `du` (12 GB). | Always `du`, never `ls`, for sizes. |
 | Firmlinks (`/Applications`, `/Users`, `/Library` → Data) | `du /` without `-x` double counts. | Always `du -x`. |
 | Snapshots (`com.apple.os.update-*`) | Hold space invisible to `du`. Sizes are not exposed. | Report "N snapshots, size unmeasurable"; a restart clears MSUPrepareUpdate. |
-| Swap | Lives on the `VM` volume, not in `/private/var/vm`. | `sysctl vm.swapusage`. Only a restart reclaims it. |
+| Swap | Lives on the `VM` volume, not in `/private/var/vm`. | `sysctl vm.swapusage`, then `top -l 1 -o mem -n 10 -stats pid,command,mem,cmprs` to find who owns it. Restarting the process that holds it releases its swap files within a minute (measured 2026-12-09: Home Assistant had leaked to 19 GB, restart freed 9 GB of disk); a reboot is only needed for the rest. |
 
 ## Procedure
 
@@ -45,7 +45,8 @@ Each of these has produced a wrong headline number before:
      running containers, open tmux sessions driving them.
 4. **Then report** one table: item · measured size · backing path · how to
    delete · in-use? · confidence. Give **one** reclaimable total and name the
-   single biggest lever (on a 16 GB Mac it is usually swap → restart).
+   single biggest lever (on a 16 GB Mac it is usually swap → restart the
+   process holding it; a long-running Home Assistant is the usual suspect).
 
 ## Known layout on this Mac
 
