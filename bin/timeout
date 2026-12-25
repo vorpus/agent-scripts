@@ -1,0 +1,28 @@
+#!/usr/bin/perl
+# timeout [-k SECONDS] [-s SIGNAL] DURATION[s|m|h|d] COMMAND [ARG...]
+# Stands in for GNU timeout on macOS: ends the command and what it started, exit 124 when time ran out.
+use strict; use warnings; use POSIX ':sys_wait_h';
+my ($kill, $sig) = (0, 'TERM');
+sub secs { my ($n, $u) = $_[0] =~ /^(\d*\.?\d+)([smhd]?)$/ or die "timeout: invalid time '$_[0]'\n"; $n * {'' => 1, s => 1, m => 60, h => 3600, d => 86400}->{$u} }
+while (@ARGV && $ARGV[0] =~ /^-/) {
+    my $o = shift;
+    if ($o =~ /^(?:-k|--kill-after)(?:=?(.+))?$/) { $kill = secs($1 // shift) }
+    elsif ($o =~ /^(?:-s|--signal)(?:=?(.+))?$/) { ($sig = $1 // shift) =~ s/^SIG// }
+    elsif ($o eq '--') { last }
+    elsif ($o !~ /^(--foreground|--preserve-status|-v|--verbose)$/) { die "timeout: unknown option $o\n" }
+}
+die "usage: timeout [-k SECONDS] [-s SIGNAL] DURATION COMMAND [ARG...]\n" if @ARGV < 2;
+my $limit = secs(shift);
+my $pid = fork // die "timeout: $!\n";
+if (!$pid) { setpgrp(0, 0); exec { $ARGV[0] } @ARGV or do { warn "timeout: $ARGV[0]: $!\n"; POSIX::_exit($!{ENOENT} ? 127 : 126) } }
+for my $s (qw(INT TERM HUP)) { $SIG{$s} = sub { kill $s, -$pid; exit 130 } }
+my ($end, $out, $hard) = (time_now() + $limit, 0, 0);
+sub time_now { require Time::HiRes; Time::HiRes::time() }
+while (waitpid($pid, WNOHANG) == 0) {
+    my $now = time_now();
+    if ($limit && !$out && $now >= $end) { kill $sig, -$pid; $out = 1; $hard = $now + ($kill || 5) }
+    elsif ($out && $now >= $hard) { kill 'KILL', -$pid; $hard = $now + 5 }
+    select(undef, undef, undef, 0.05);
+}
+exit 124 if $out;
+exit(($? & 127) ? 128 + ($? & 127) : $? >> 8);

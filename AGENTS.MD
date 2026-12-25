@@ -34,3 +34,21 @@ should always be committed and pushed up to `main` in the same session — don't
 leave them local or on a branch. SSH pushes fail in this environment; push over
 HTTPS using the `gh` token (`git -c credential.helper='!gh auth git-credential'
 push …`) or land the branch with `gh pr merge`.
+
+## Working for the owner
+
+- **Finish:** when a requested change works, commit your own files and push to the default branch without asking, unless the
+  owner or the project says otherwise. Push over HTTPS with the `gh` token, as above; SSH fails for every repo.
+- **Report plainly,** for someone who hasn't seen the code or your notes. Say what happened and what it means before any numbers.
+  Don't use internal names (run ids, model versions, file names, metrics, experiment names) unless you say in the same sentence
+  what they are, and leave out those that change nothing for the owner.
+- **Commands for the owner** must work from any folder: use absolute paths. Run the exact line from another folder first.
+- **Don't add limits** they didn't ask for, such as stop times or caps. Check a long job's scripts for built-in ones, turn those
+  off, and say so.
+- **Before saying something isn't deployed, set up or stored,** look beyond the repo: list the projects in the hosting
+  command-line tools on this Mac (they are logged in) and check the external drive. Name any place you couldn't check.
+
+## This Mac
+
+- The internal disk is nearly full, and `/tmp` is on it. Put anything large, temporary or not, under `/Volumes/offload`.
+- The system `python3` has no packages. Use `uv run --with numpy --with pillow python …`, naming what the script imports.
