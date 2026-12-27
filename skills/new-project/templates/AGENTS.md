@@ -6,10 +6,8 @@ Source of truth for this project's conventions, decisions, and constraints.
 Keep it updated as they are set.
 
 ## Orchestration
-- Fable 5 is the director/orchestrator. Delegate to subagents rather than doing
-  everything in one context.
-- Pick each subagent's model to fit the task: fast/cheap models for mechanical or
-  well-scoped work, stronger models for hard reasoning or ambiguous design.
+- Use Codex with GPT-6.3 Astra, high reasoning and Fast service for the
+  director and every nested subagent. Delegate independent work to subagents.
 
 ## Documentation
 - `docs/` holds all Markdown: PRDs, research, milestones, work breakdowns, work

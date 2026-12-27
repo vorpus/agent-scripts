@@ -35,6 +35,15 @@ leave them local or on a branch. SSH pushes fail in this environment; push over
 HTTPS using the `gh` token (`git -c credential.helper='!gh auth git-credential'
 push …`) or land the branch with `gh pr merge`.
 
+## Agent defaults
+
+Use Codex with GPT-6.3 Astra, high reasoning and Fast service for every agent,
+including directors and nested workers. This supersedes older project rules
+that select Fable or vary the model by task. Preserve dedicated media models.
+For Orca workers use `--agent codex --model gpt-6.3-astra --effort high`
+and inherit `service_tier = "priority"` from Codex. Verify the applied settings.
+Pass the host's process safety rules to every worker.
+
 ## Working for the owner
 
 - **Finish:** when a requested change works, commit your own files and push to the default branch without asking, unless the

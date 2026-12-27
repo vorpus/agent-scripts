@@ -1,9 +1,20 @@
 ---
 name: orchestrator
-description: "Run a fleet of detached Claude worker sessions — spawn, inventory, retire."
+description: "Launch worker sessions."
 ---
 
 # Orchestrator
+
+Use Codex with GPT-6.3 Astra, high reasoning and Fast service. For a supervised
+worker use Orca worker-start with the shared agent flags and process safeguards.
+For a new standalone session the helper opens the registered worktree in Orca.
+Check it with `orca agent list`. If the project is unregistered, report that
+instead of silently changing providers. Never attach to a running tmux session.
+
+## Legacy Claude Remote Control (only on explicit request)
+
+The following instructions apply only when the owner explicitly requests Claude
+Remote Control and supplies a Claude model. Pass that model as argument 3.
 
 The orchestrator is a long-lived session in `~/projects` that does no project work
 itself. It spawns **detached** Claude sessions for individual repos, keeps track of
@@ -72,7 +83,7 @@ skills/orchestrator/scripts/fleet.sh  [name ...]
 skills/orchestrator/scripts/retire.sh <name> [name ...]
 ```
 
-- **spawn** — launch a worker. `model` defaults to `fable`, `effort` to `high`.
+- **spawn** — launch a worker. `model` is required for Claude, `effort` to `high`.
   The tmux session name, the addressable session name, and the Remote Control
   name are all `<name>`. Prints the `claude.ai/code/...` link to hand the user.
 - **resume** — bring back a dead worker with its conversation: pass its
@@ -91,7 +102,7 @@ Equivalent spawn one-liner, if the script is unavailable:
 
 ```bash
 tmux new-session -d -s <name> -c <abs-repo> \
-  "claude --model fable --effort high --name <name> --remote-control <name>"
+  "claude --model <requested-model> --effort high --name <name> --remote-control <name>"
 ```
 
 ## Notes

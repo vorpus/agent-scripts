@@ -1,9 +1,20 @@
 ---
 name: new-remote-session
-description: "Start a detached tmux session running Claude Remote Control for a repo."
+description: "Launch a remote project session."
 ---
 
 # New Remote Session
+
+Use Codex with GPT-6.3 Astra, high reasoning and Fast service. For a supervised
+worker use Orca worker-start with the shared agent flags and process safeguards.
+For a new standalone session the helper opens the registered worktree in Orca.
+Check it with `orca agent list`. If the project is unregistered, report that
+instead of silently changing providers. Never attach to a running tmux session.
+
+## Legacy Claude Remote Control (only on explicit request)
+
+The following instructions apply only when the owner explicitly requests Claude
+Remote Control and supplies a Claude model. Set `CLAUDE_MODEL` for the helper.
 
 When the user asks to "create a new remote session in `<repo>`", launch Claude with
 Remote Control in a **detached** tmux session for that repo. Do not attach — this

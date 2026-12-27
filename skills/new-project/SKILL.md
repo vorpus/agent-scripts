@@ -33,8 +33,8 @@ Report the local path and the GitHub URL the script prints.
 (`{{PROJECT}}` is replaced with the name). Edit the templates here to change what
 future projects start with. What they currently encode:
 
-- **Orchestration** — Fable 5 directs; delegate to subagents; pick each subagent's
-  model to fit the task.
+- **Orchestration** — use Codex with GPT-6.3 Astra, high reasoning and Fast
+  service for the director and all nested subagents.
 - **Docs** — everything Markdown goes in `docs/`; PRD at `docs/PRD.md`.
 - **README** — kept current with build/run/setup.
 - **Git** — push regularly; short commit titles/messages; no co-authors.

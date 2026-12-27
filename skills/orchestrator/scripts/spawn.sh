@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Launch a detached, named, Remote-Control Claude session for a repo.
+# Open Codex in Orca, or an explicitly requested Claude Remote Control session.
 # Usage: spawn.sh <name> <repo> [model] [effort] [resume-session-id]
 #   name   — tmux session name AND the session's addressable name (they match)
 #   repo   — path under ~/projects, or an absolute path
-#   model  — fable | opus | sonnet | a full id (default: fable)
+#   model  — default: gpt-6.3-astra in Orca, or an explicit legacy Claude model
 #   effort — low | medium | high | xhigh | max (default: high)
 #   resume — optional session id (uuid) to resume instead of starting fresh;
 #            find it as the .jsonl filename under ~/.claude/projects/<cwd-slug>/
@@ -11,7 +11,7 @@ set -euo pipefail
 
 name="${1:?usage: spawn.sh <name> <repo> [model] [effort] [resume-id]}"
 repo="${2:?usage: spawn.sh <name> <repo> [model] [effort] [resume-id]}"
-model="${3:-fable}"
+model="${3:-gpt-6.3-astra}"
 effort="${4:-high}"
 resume="${5:-}"
 resume_flag=""
@@ -23,6 +23,11 @@ case "$repo" in
   *)  [ -d "$repo" ] || repo="$HOME/projects/$repo" ;;
 esac
 repo="$(cd "$repo" && pwd)"   # fails loudly if it does not exist
+
+if [[ "$model" == gpt-6.3-astra ]]; then
+  [[ -z "$resume" ]] || { echo "Specify the legacy Claude model to resume a Claude session." >&2; exit 1; }
+  exec orca agent launch --worktree "path:$repo" --agent codex --model "$model" --effort "$effort"
+fi
 
 if tmux has-session -t "$name" 2>/dev/null; then
   echo "tmux session '$name' already exists — pick another name or kill it first" >&2
