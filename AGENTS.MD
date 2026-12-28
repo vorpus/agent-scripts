@@ -42,11 +42,11 @@ push …`) or land the branch with `gh pr merge`.
 
 ## Agent defaults
 
-Use Codex with GPT-6.3 Astra, high reasoning and Fast service for every agent,
+Use Codex with GPT-6.3 Astra, medium reasoning and standard service (Fast off) for every agent,
 including directors and nested workers. This supersedes older project rules
 that select Fable or vary the model by task. Preserve dedicated media models.
-For Orca workers use `--agent codex --model gpt-6.3-astra --effort high`
-and inherit `service_tier = "priority"` from Codex. Verify the applied settings.
+For Orca workers use `--agent codex --model gpt-6.3-astra --effort medium`
+and leave the priority tier unset. Verify medium reasoning and Fast off at launch.
 Pass the host's process safety rules to every worker.
 
 ## Working for the owner

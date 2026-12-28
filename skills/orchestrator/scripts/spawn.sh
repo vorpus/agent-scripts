@@ -4,7 +4,7 @@
 #   name   — tmux session name AND the session's addressable name (they match)
 #   repo   — path under ~/projects, or an absolute path
 #   model  — default: gpt-6.3-astra in Orca, or an explicit legacy Claude model
-#   effort — low | medium | high | xhigh | max (default: high)
+#   effort — low | medium | high | xhigh | max (default: medium)
 #   resume — optional session id (uuid) to resume instead of starting fresh;
 #            find it as the .jsonl filename under ~/.claude/projects/<cwd-slug>/
 set -euo pipefail
@@ -12,7 +12,7 @@ set -euo pipefail
 name="${1:?usage: spawn.sh <name> <repo> [model] [effort] [resume-id]}"
 repo="${2:?usage: spawn.sh <name> <repo> [model] [effort] [resume-id]}"
 model="${3:-gpt-6.3-astra}"
-effort="${4:-high}"
+effort="${4:-medium}"
 resume="${5:-}"
 resume_flag=""
 [ -n "$resume" ] && resume_flag="--resume $resume"

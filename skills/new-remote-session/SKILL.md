@@ -5,7 +5,7 @@ description: "Launch a remote project session."
 
 # New Remote Session
 
-Use Codex with GPT-6.3 Astra, high reasoning and Fast service. For a supervised
+Use Codex with GPT-6.3 Astra, medium reasoning and standard service (Fast off). For a supervised
 worker use Orca worker-start with the shared agent flags and process safeguards.
 For a new standalone session the helper opens the registered worktree in Orca.
 Check it with `orca agent list`. If the project is unregistered, report that

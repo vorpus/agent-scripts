@@ -6,7 +6,7 @@ Source of truth for this project's conventions, decisions, and constraints.
 Keep it updated as they are set.
 
 ## Orchestration
-- Use Codex with GPT-6.3 Astra, high reasoning and Fast service for the
+- Use Codex with GPT-6.3 Astra, medium reasoning and standard service (Fast off) for the
   director and every nested subagent. Delegate independent work to subagents.
 
 ## Documentation

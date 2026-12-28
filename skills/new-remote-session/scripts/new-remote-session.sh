@@ -9,7 +9,7 @@ repo="$(cd "$repo" && pwd)"        # absolute path; fails if it doesn't exist
 name="$(basename "$repo")"
 
 if [[ -z "${CLAUDE_MODEL:-}" ]]; then
-  exec orca agent launch --worktree "path:$repo" --agent codex --model gpt-6.3-astra --effort high
+  exec orca agent launch --worktree "path:$repo" --agent codex --model gpt-6.3-astra --effort medium
 fi
 model="$CLAUDE_MODEL"
 
