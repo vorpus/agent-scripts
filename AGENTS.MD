@@ -2,6 +2,11 @@
 
 Shared hard rules for Codex/Claude-style agents. Add rules below over time.
 
+## Scope and review
+
+- Interpret shorthand such as “final” or “ready” using the last request, the work under review and the problem the user is trying to solve. Name the exact deliverable and stage when replying or delegating. Keep the change local unless the user clearly extends it. Preserve existing approvals and holds. Ask only if materially different interpretations still fit.
+- For review, finish the requested text or excerpt and give it a stable, versioned copy. Keep subsequent edits separate. A request for a final draft does not authorize downstream production, publication or deployment. Pass this scope and the pending decision to workers, including nested workers, without giving blind reviewers editorial hints.
+
 ## Skills
 
 New skills belong in `~/projects/agent-scripts/skills/<name>/SKILL.md`, committed to
