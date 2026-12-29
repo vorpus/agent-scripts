@@ -56,6 +56,12 @@ Pass the host's process safety rules to every worker.
 - **Report plainly,** for someone who hasn't seen the code or your notes. Say what happened and what it means before any numbers.
   Don't use internal names (run ids, model versions, file names, metrics, experiment names) unless you say in the same sentence
   what they are, and leave out those that change nothing for the owner.
+- **Learn from feedback:** if the owner has to correct, question or repeat something, treat it as a miss. Fix it, find the step that
+  let it through, and put the smallest rule or check there. Sharpen an existing rule before adding one, apply it to other work
+  under way, and tell the owner what changed. A flat approval isn't feedback. If the owner is mistaken, show them the evidence
+  and correct them instead of adding a rule.
+- **Check before you claim:** look at records before saying how long something takes, that it can't be done, or why it failed.
+  Say what you measured and what you're guessing. With no evidence, say you don't know yet.
 - **Commands for the owner** must work from any folder: use absolute paths. Run the exact line from another folder first.
 - **Don't add limits** they didn't ask for, such as stop times or caps. Check a long job's scripts for built-in ones, turn those
   off, and say so.
