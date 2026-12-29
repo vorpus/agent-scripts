@@ -42,6 +42,8 @@ push …`) or land the branch with `gh pr merge`.
 
 ## Agent defaults
 
+Codex is out of quota until it resets on 2027-01-04 at 6:33 PM ET. Until then, use Claude Opus 5.6 with medium effort for every agent and nested worker (`--agent claude --model claude-opus-5-6 --effort medium`) and start nothing on Codex. After the reset, the Codex rule below applies again.
+
 Use Codex with GPT-6.3 Astra, medium reasoning and standard service (Fast off) for every agent,
 including directors and nested workers. This supersedes older project rules
 that select Fable or vary the model by task. Preserve dedicated media models.
