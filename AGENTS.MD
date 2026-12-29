@@ -57,7 +57,7 @@ Pass the host's process safety rules to every worker.
   Don't use internal names (run ids, model versions, file names, metrics, experiment names) unless you say in the same sentence
   what they are, and leave out those that change nothing for the owner.
 - **Learn from feedback:** if the owner has to correct, question or repeat something, treat it as a miss. Fix it, find the step that
-  let it through, and put the smallest rule or check there. Sharpen an existing rule before adding one, apply it to other work
+  let it through, and put the smallest rule or check there. Fix or remove the instruction behind it before adding one, apply it to other work
   under way, and tell the owner what changed. A flat approval isn't feedback. If the owner is mistaken, show them the evidence
   and correct them instead of adding a rule.
 - **Check before you claim:** look at records before saying how long something takes, that it can't be done, or why it failed.
