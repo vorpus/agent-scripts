@@ -1,6 +1,6 @@
 ---
 name: reverse-engineer-anything
-description: Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.
+description: "Reverse engineer an app, binary, package, firmware or web bundle with REA. Use only when the user asks for reverse engineering or decompiling."
 metadata:
   version: "37"
   tool_count: 170
@@ -16,8 +16,13 @@ readiness or provider commands.
 
 ## Connect only when needed
 
-Installing this skill supplies instructions; it does not register the REA MCP
-server, install analysis engines, or add tools to an already-running agent.
+On this Mac, REA is deliberately not a running MCP server, because every agent
+started its own copy and together they used up the memory. Use the `rea` command,
+which starts REA for one call and exits. Tool names below use underscores; the
+command uses hyphens (`inspect_macho` is `rea inspect-macho <path> --json`). See
+`rea --help`. Absent REA tools are expected here: do not register the server or
+run `rea setup`. If a task needs one live session across many calls, ask the
+user before turning the server on, and turn it off afterwards.
 
 If REA tools are available and their registration is not known to be stale,
 proceed directly to the target. Do not run diagnostics or setup before every
@@ -26,8 +31,7 @@ a skill installed from repository main may describe capabilities absent from
 an older npm release. Keep complete inline Evidence when that server does not
 advertise retained references.
 
-If tools are absent, a call is blocked by the client, or a required provider is
-unavailable, read [connection and recovery](references/connection-and-recovery.md).
+If a call is blocked by the client, or a required provider is unavailable, read [connection and recovery](references/connection-and-recovery.md).
 Diagnose the observed blocker, continue useful supported work, and resume the
 original task after repair. Client approval, shell PATH, registration and engine
 availability have different remedies; avoid repeating setup for all of them.
