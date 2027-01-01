@@ -6,7 +6,8 @@ This repo is the canonical place for:
 - `AGENTS.MD`: shared hard rules for Codex/Claude-style agents
 - `skills/`: reusable workflow skills, including repo-owned skills exposed by symlink
 - `scripts/`: dependency-light helpers used across projects
-- `hooks/`: local guardrails such as skill validation
+- `hooks/`: local guardrails. `no-heavy-on-mac.py` refuses agent commands that would run local models or Blender on the Mac
+  (wired as a `PreToolUse` hook in `~/.claude/settings.json` and `~/.codex/hooks.json`; tests in `no-heavy-on-mac.test.py`)
 
 ## Skills
 
