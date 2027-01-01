@@ -72,5 +72,7 @@ Pass the host's process safety rules to every worker.
 
 ## This Mac
 
+- Run heavy work (voices, speech recognition, video generation, rendering, large encodes, local models) on the Linux machine, not
+  on this Mac, which the owner is using. If that machine is off or busy, wait and say so; don't fall back to the Mac.
 - The internal disk is nearly full, and `/tmp` is on it. Put anything large, temporary or not, under `/Volumes/offload`.
 - The system `python3` has no packages. Use `uv run --with numpy --with pillow python …`, naming what the script imports.
